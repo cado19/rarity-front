@@ -22,8 +22,8 @@ export const update_booking_details = async (booking) => {
   return response;
 };
 
-export const cancel_booking = async (id) => {
-  const response = await api.post(`/api/bookings/cancel.php`, {id});
+export const cancel_booking = async (id, user_id) => {
+  const response = await api.post(`/api/bookings/cancel.php`, {id, user_id});
   return response;
 }
 

@@ -300,7 +300,7 @@ export default function Booking() {
 
     if (result.isConfirmed) {
       try {
-        const response = await cancel_booking(id);
+        const response = await cancel_booking(id, booking.account_id);
         console.log("Cancel response: ", response);
         if (response.data.status === "Success") {
           Swal.fire({
