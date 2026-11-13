@@ -22,6 +22,7 @@ import {
   activate_booking,
   assign_driver,
   complete_booking_with_mileage,
+  extend_booking,
   save_fuel,
   save_payment,
 } from "../../api/post";
@@ -154,10 +155,10 @@ export default function Booking() {
   // function to handle extend date of booking
   const extendData = async (data) => {
     // const data = {id: id, endDate: endDate};
-    // console.log(data);
+    console.log(data);
     setIsModalOpen(false);
     try {
-      const response = await axios.post(extendUrl, data);
+      const response = await extend_booking(data);
       // condition to check if the response is successful
       Swal.fire({
         title: "Booking extended",
@@ -601,6 +602,7 @@ export default function Booking() {
         show={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         id={id}
+        userId={booking?.account_id}
         onSubmit={extendData}
         animate={{
           mount: { scale: 1, y: 0 },

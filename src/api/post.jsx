@@ -68,6 +68,12 @@ export const activate_booking = async (payload) => {
   return response;
 };
 
+// extend booking
+export const extend_booking = async (payload) => {
+  const response = await api.post("api/bookings/extend.php", payload);
+  return response;
+}
+
 // assign driver for delivery
 export const assign_driver = async (payload) => {
   const response = await api.post(

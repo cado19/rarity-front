@@ -6,8 +6,8 @@ import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFnsV3";
 
 import { motion } from "framer-motion";
 
-export default function Extend({ show, onClose, id, onSubmit }) {
-  const [inputs, setInputs] = useState({ id: id, newDate: "" });
+export default function Extend({ show, onClose, id, userId, onSubmit }) {
+  const [inputs, setInputs] = useState({ id: id, newDate: "", userId });
   // const [extendDate, setExtendDa]
 
   const newDateChange = (value) => {

@@ -181,6 +181,84 @@ export default function StatsDashboard() {
       <h1 className="text-4xl font-extrabold text-gray-800 tracking-wide uppercase border-b-4 border-yellow-500 pb-2 mb-2">
         Company Stats
       </h1>
+      {/* GENERAL STATS  */}
+      {/* KPI Cards */}
+      {/* BOOKING KPI Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <div className="bg-green-50 p-4 rounded shadow flex items-center">
+          <FaCheckCircle className="text-green-600 text-2xl mr-3" />
+          <div>
+            <h3 className="text-sm text-gray-500">Active Bookings</h3>
+            <p className="text-xl font-semibold">
+              {base.company_active_bookings}
+            </p>
+          </div>
+        </div>
+
+        <div className="bg-yellow-50 p-4 rounded shadow flex items-center">
+          <FaCalendarAlt className="text-yellow-600 text-2xl mr-3" />
+          <div>
+            <h3 className="text-sm text-gray-500">Upcoming Bookings</h3>
+            <p className="text-xl font-semibold">
+              {base.company_upcoming_bookings}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* VEHICLE KPI Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+        <div className="bg-green-50 p-4 rounded shadow flex items-center">
+          <FaCheckCircle className="text-green-600 text-2xl mr-3" />
+          <div>
+            <h3 className="text-sm text-gray-500">Total Vehicles</h3>
+            <p className="text-xl font-semibold">{base.total_vehicles}</p>
+          </div>
+        </div>
+
+        <div className="bg-yellow-50 p-4 rounded shadow flex items-center">
+          <FaCalendarAlt className="text-yellow-600 text-2xl mr-3" />
+          <div>
+            <h3 className="text-sm text-gray-500">Booked Vehicles</h3>
+            <p className="text-xl font-semibold">
+              {base.booked_vehicles_count}
+            </p>
+          </div>
+        </div>
+
+        <div className="bg-blue-50 p-4 rounded shadow flex items-center">
+          <FaCoins className="text-blue-600 text-2xl mr-3" />
+          <div>
+            <h3 className="text-sm text-gray-500">Available Vehicles</h3>
+            <p className="text-xl font-semibold">
+              {base.available_vehicles_count}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 gap-6 mb-6">
+        {/* Available Vehicles */}
+        <div className="bg-white p-4 rounded shadow">
+          <h3 className="text-lg font-semibold mb-2 flex items-center border-b pb-2">
+            <FaUsers className="text-yellow-600 mr-2" />
+            Available Vehicles
+          </h3>
+          <ul className="space-y-2 mb-4">
+            {base.available_vehicles?.map((v) => (
+              <li
+                key={v.id}
+                className="flex justify-between items-center border-b py-1"
+              >
+                <span className="font-medium">
+                  {v.make} {v.model} {v.number_plate}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
       {/* Filter UI  */}
       <FilterBar
         month={month}
