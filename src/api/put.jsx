@@ -17,20 +17,35 @@ export const update_customer_details = async (customer) => {
 };
 
 // -------------------- Bookings Functions --------------------
+// Update a booking
 export const update_booking_details = async (booking) => {
   const response = await api.post(`/api/bookings/update.php`, booking);
   return response;
 };
-
+// Cancel a booking
 export const cancel_booking = async (id, user_id) => {
   const response = await api.post(`/api/bookings/cancel.php`, {id, user_id});
   return response;
 }
 
+// Update a booking payment
 export const update_booking_payment = async (payment) => {
   const response = await api.post(`/api/booking_payments/update.php`, payment)
   return response;
 } 
+
+// Revert the status of a booking
+export const revertBookingStatus = async (bookingId, userId) => {
+  const response = await api.post(
+    "/api/bookings/revert_status.php",
+    {
+      booking_id: bookingId,
+      user_id: userId,
+    }
+  );
+
+  return response.data;
+};
 
 // activate multiple bookings
 export const activateBookings = async (bookingIds) => {

@@ -192,6 +192,7 @@ export default function Agent() {
   const handleRateSubmit = async (data) => {
     // console.log(data);
     setRateModalOpen(false);
+    console.log(data);
     const response = await submit_agent_rate(id, data);
     if (response.data.status === "Success") {
       Swal.fire({
@@ -199,7 +200,7 @@ export default function Agent() {
         icon: "success",
         confirmButtonText: "OK",
       });
-      getAgentCommissionPlans();
+      getAgent();
     } else {
       Swal.fire({
         title: "Error Setting Rate",
@@ -238,12 +239,13 @@ export default function Agent() {
         //getRoleId(); // synchronous
 
         // run all async calls in parallel
-        const [agentRes, bookingsRes, commissionsRes, ratesRes] = await Promise.all([
-          fetchAgentDetails(id),
-          fetchAgentBookings(id),
-          fetchAgentCommissionPlans(id),
-          fetchAgentCategoryRates(id)
-        ]);
+        const [agentRes, bookingsRes, commissionsRes, ratesRes] =
+          await Promise.all([
+            fetchAgentDetails(id),
+            fetchAgentBookings(id),
+            fetchAgentCommissionPlans(id),
+            fetchAgentCategoryRates(id),
+          ]);
 
         // set state from results
         setAgent(agentRes.agent);
@@ -255,7 +257,7 @@ export default function Agent() {
         }
 
         setAgentCommissionPlans(commissionsRes.data);
-        setAgentRates(ratesRes.data.category_rates)
+        setAgentRates(ratesRes.data.category_rates);
       } catch (err) {
         setError(err.message || "Failed to load agent data");
       } finally {
@@ -329,15 +331,15 @@ export default function Agent() {
                 Set Commission
               </button>
               {/* Set Vehicle Category Rates for Agent  */}
-              <button
-                className="flex items-center gap-2 px-4 py-2 rounded-md border border-yellow-500 text-yellow-500 hover:bg-yellow-500 hover:text-white transition"
-                onClick={() => setViewRateModalOpen(true)}
-              >
-                <FaDollarSign className="text-lg" />
-                View Category Rate
-              </button>
             </>
           )}
+          <button
+            className="flex items-center gap-2 px-4 py-2 rounded-md border border-yellow-500 text-yellow-500 hover:bg-yellow-500 hover:text-white transition"
+            onClick={() => setViewRateModalOpen(true)}
+          >
+            <FaDollarSign className="text-lg" />
+            View Category Rate
+          </button>
           {/* Edit Agent Details  */}
           <button
             className="flex items-center gap-2 px-4 py-2 rounded-md border border-red-600 text-red-600 hover:bg-red-600 hover:text-white transition"
@@ -472,7 +474,7 @@ export default function Agent() {
         onClose={() => setEarnedModalOpen(false)}
         agentId={id}
       />
-      <CategoryRatesModal 
+      <CategoryRatesModal
         show={viewRateModalOpen}
         onClose={() => setViewRateModalOpen(false)}
         rates={agentRates}

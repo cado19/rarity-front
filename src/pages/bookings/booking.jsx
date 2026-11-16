@@ -27,7 +27,11 @@ import {
   save_payment,
 } from "../../api/post";
 import { useChat } from "../../context/ChatContext";
-import { cancel_booking, update_booking_payment } from "../../api/put";
+import {
+  cancel_booking,
+  update_booking_payment,
+  revertBookingStatus,
+} from "../../api/put";
 import InvoiceForm from "../../components/forms/InvoiceForm";
 import AddPaymentForm from "../../components/forms/AddPaymentForm";
 import PaymentModal from "./pay";
@@ -248,7 +252,7 @@ export default function Booking() {
     setEditPaymentModalOpen(false);
     try {
       await update_booking_payment(data);
-       Swal.fire({
+      Swal.fire({
         title: "Payment Recorded",
         text: "The payment has been updated successfully",
         icon: "success",
@@ -263,7 +267,7 @@ export default function Booking() {
         confirmButtonText: "OK",
       });
     }
-  }
+  };
 
   const assignDriver = async (data) => {
     setDeliveryModalOpen(false);
@@ -416,6 +420,46 @@ export default function Booking() {
         }
       }
     });
+  };
+
+  const handleRevertStatus = async () => {
+    try {
+      const decision = await Swal.fire({
+        title: "Revert Booking Status?",
+        text: "This will restore the booking's previous status.",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonText: "Yes, Revert",
+      });
+
+      if (!decision.isConfirmed) return;
+
+      const result = await revertBookingStatus(booking.id, booking.account_id);
+
+      if (result.status === "Success") {
+        Swal.fire({
+          title: "Success",
+          text: `${result.old} → ${result.new}`,
+          icon: "success",
+        });
+
+        getBooking();
+      } else {
+        Swal.fire({
+          title: "Error",
+          text: result.message,
+          icon: "error",
+        });
+      }
+    } catch (error) {
+      console.error(error);
+
+      Swal.fire({
+        title: "Error",
+        text: "Unable to revert booking",
+        icon: "error",
+      });
+    }
   };
 
   // copy video url
@@ -839,6 +883,16 @@ export default function Booking() {
           </p>
           <hr />
           <div className="flex flex-row gap-4 w-full mt-10">
+            {/* Revert status button for all booking status except upcoming  */}
+            {booking.status !== "upcoming" && (
+              <button
+                onClick={handleRevertStatus}
+                className="bg-orange-600 hover:bg-orange-700 text-white font-semibold py-2 px-4 rounded shadow-md transition duration-300"
+              >
+                Revert Status
+              </button>
+            )}
+            {/* Activate booking button for upcoming booking status */}
             {booking.status == "upcoming" && (
               <button
                 className="border border-blue-500 text-blue-500 hover:bg-blue-500 hover:text-white font-bold py-2 px-4 rounded transition duration-300"
@@ -847,6 +901,7 @@ export default function Booking() {
                 Activate Booking
               </button>
             )}
+            {/* Extend booking button for active booking status */}
             {booking.status == "active" && (
               <button
                 className="border border-gray-800 text-gray-800 dark:border-gray-400 dark:text-gray-400 hover:bg-gray-800 hover:text-white dark:hover:bg-gray-400 dark:hover:text-gray-800 font-bold py-2 px-4 rounded transition duration-300"
@@ -855,14 +910,14 @@ export default function Booking() {
                 Extend Booking
               </button>
             )}
-
+            {/* Edit booking button */}
             <button
               className="border border-green-700 text-green-700 hover:bg-green-700 hover:text-white font-bold py-2 px-4 rounded transition duration-300 focus:outline-none focus:ring-2 focus:ring-green-500 dark:border-green-400 dark:text-green-400 dark:hover:bg-green-400 dark:hover:text-black"
               onClick={() => navigate(`/bookings/edit/${id}`)}
             >
               Edit Booking
             </button>
-
+            {/* Cancel booking button for all booking status except cancelled  */}
             {booking.status != "cancelled" && (
               <button
                 className="border border-red-500 text-red-500 hover:bg-red-500 hover:text-white font-bold py-2 px-4 rounded transition duration-300 focus:outline-none focus:ring-2 focus:ring-red-500 dark:border-red-400 dark:text-red-400 dark:hover:bg-red-400 dark:hover:text-black"
@@ -871,6 +926,7 @@ export default function Booking() {
                 Cancel Booking
               </button>
             )}
+            {/* Extend booking button for active booking status */}
             {booking.status == "active" && (
               <button
                 className="border border-blue-500 text-blue-500 hover:bg-blue-500 hover:text-white font-bold py-2 px-4 rounded transition duration-300 focus:outline-none focus:ring-2 focus:ring-red-500 dark:border-red-400 dark:text-red-400 dark:hover:bg-red-400 dark:hover:text-black"
