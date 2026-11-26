@@ -123,6 +123,19 @@ export default function Agent() {
     }
   };
 
+  // Refresh data after sth has been changed
+  const refreshAgentData = async () => {
+    const [agentRes, ratesRes, commisionRes] = await Promise.all([
+      fetchAgentDetails(id),
+      fetchAgentCategoryRates(id),
+      fetchAgentCommissionPlans(id),
+    ]);
+
+    setAgent(agentRes.agent);
+    setAgentRates(ratesRes.data.category_rates);
+    setAgentCommissionPlans(commisionRes.data);
+  };
+
   // function to alter the data format a bit
   function formatBookings(bookings) {
     const alteredData = bookings.map((booking) => {
@@ -151,7 +164,7 @@ export default function Agent() {
         icon: "success",
         confirmButtonText: "OK",
       });
-      getAgentCommissionPlans();
+      refreshAgentData();
     } else {
       Swal.fire({
         title: "Error Setting Rate",
@@ -161,7 +174,7 @@ export default function Agent() {
       });
       // console.log(response);
     }
-    getAgent();
+    refreshAgentData();
   };
 
   // SUBMIT AGENT PASSWORD TO THE BACKEND
@@ -175,7 +188,7 @@ export default function Agent() {
         icon: "success",
         confirmButtonText: "OK",
       });
-      getAgent();
+      refreshAgentData();
     } else {
       Swal.fire({
         title: "Error updating password",
@@ -185,7 +198,7 @@ export default function Agent() {
       });
       // console.log(response);
     }
-    getAgent();
+    refreshAgentData();
   };
 
   // SUBMIT AGENT RATE TO THE BACKEND
@@ -200,7 +213,7 @@ export default function Agent() {
         icon: "success",
         confirmButtonText: "OK",
       });
-      getAgent();
+      refreshAgentData();
     } else {
       Swal.fire({
         title: "Error Setting Rate",
@@ -210,7 +223,7 @@ export default function Agent() {
       });
       console.log(response);
     }
-    getAgent();
+    refreshAgentData();
   };
 
   // get category data on load
