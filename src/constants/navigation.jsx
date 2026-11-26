@@ -73,7 +73,7 @@ import { HiMiniWrenchScrewdriver } from "react-icons/hi2";
       {
           key: 'payments',
           label: 'Payments',
-          path: '/payments',
+          path: '/booking_payments',
           icon: <HiCash />
       },
       {

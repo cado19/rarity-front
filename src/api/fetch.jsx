@@ -272,6 +272,39 @@ export const fetchReservation = async (id) => {
   return response;
 };
 
+// Fetch Booking History
+export const fetchBookingHistory = async (
+  page = 1,
+  limit = 25,
+  action = "",
+  date = ""
+) => {
+  let url = `api/bookings/history_all.php?page=${page}&limit=${limit}`;
+
+  if (action) {
+    url += `&action=${action}`;
+  }
+
+  if (date) {
+    url += `&date=${date}`;
+  }
+
+  return api.get(url);
+};
+
+// Fetch Single Booking History
+export const fetchHistory = async (id) => {
+  return api.get(
+    `api/bookings/history_single.php?id=${id}`
+  );
+};
+
+// Fetch Booking Payments
+export const fetchAllBookingPayments = async () => {
+  const res = api.get("api/booking_payments/read_all.php");
+  return res;
+}
+
 // -------------------- Customers Functions --------------------
 // get customers
 export const fetchCustomers = async () => {
@@ -344,32 +377,7 @@ export const fetchAgentBookings = async (agent_id) => {
   return response.data;
 };
 
-// Fetch Booking History
-export const fetchBookingHistory = async (
-  page = 1,
-  limit = 25,
-  action = "",
-  date = ""
-) => {
-  let url = `api/bookings/history_all.php?page=${page}&limit=${limit}`;
 
-  if (action) {
-    url += `&action=${action}`;
-  }
-
-  if (date) {
-    url += `&date=${date}`;
-  }
-
-  return api.get(url);
-};
-
-// Fetch Single Booking History
-export const fetchHistory = async (id) => {
-  return api.get(
-    `api/bookings/history_single.php?id=${id}`
-  );
-};
 
 
 // Fetch all conversations for an agent

@@ -11,6 +11,8 @@ import AgentNav from "../../components/navs/agentnav";
 import { Mosaic } from "react-loading-indicators";
 import { formatDate } from "date-fns";
 import Swal from "sweetalert2";
+import PaymentModal from "../bookings/pay";
+import PaymentNav from "../../components/navs/paymentnav";
 
 export default function AllPayments() {
   const navigate = useNavigate();
@@ -200,6 +202,7 @@ export default function AllPayments() {
   return (
     <div className="bg-white px-4 pb-4 rounded border-gray-200 flex-1 shadow-md mt-2 mx-3">
       {/* <h1 className="text-bold text-center">Vehicles </h1> */}
+      <PaymentNav />
       <DataTable
         columns={columns}
         data={payments}

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { formatDateOnly } from "./useDateFormatter";
+import { formatDateOnly, formatDateTime } from "./useDateFormatter";
 export const historyColumns = [
   {
     accessorKey: "booking_no",
@@ -107,6 +107,39 @@ export const bookingColumns = [
       const booking = info.row.original;
       return <Link to={`/booking/${booking.id}`}>Details</Link>;
     },
+  },
+];
+
+export const bookingPaymentColumns = [
+  {
+    accessorKey: "booking_id",
+    header: "Booking",
+    cell: (info) => info.getValue(),
+  },
+  {
+    accessorKey: "payment_no",
+    header: "Payment No",
+    cell: (info) => info.getValue(),
+  },
+  {
+    accessorKey: "amount",
+    header: "Amount",
+    cell: (info) => info.getValue(),
+  },
+  {
+    accessorKey: "ref",
+    header: "Ref",
+    cell: (info) => info.getValue(),
+  },
+  {
+    accessorKey: "created_at",
+    header: "Time",
+
+    filterFn: (row, columnId, filterValue) => {
+      const formattedDate = formatDateTime(row.original.created_at).toLowerCase();
+      return formattedDate.includes(filterValue.toLowerCase());
+    },
+    cell: ({row}) => formatDateTime(row.original.created_at),
   },
 ];
 

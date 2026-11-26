@@ -83,6 +83,7 @@ import ProtectedApp from "./ProtectedApp";
 import BookingHistory from "../../pages/history";
 import ShowHistory from "../../pages/history/show";
 import ActiveVehicles from "../../pages/Dashboard/active_vehicles";
+import BookingPayments from "../../pages/payments/booking_payments";
 
 export default function AppRouter() {
   return (
@@ -349,6 +350,7 @@ export default function AppRouter() {
 
               {/* Payment Routes  */}
               <Route path="/payments" element={<AllPayments />} />
+              <Route path="/booking_payments" element={<BookingPayments />} />
             </Route>
           </Route>
 
