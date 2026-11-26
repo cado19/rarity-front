@@ -344,6 +344,34 @@ export const fetchAgentBookings = async (agent_id) => {
   return response.data;
 };
 
+// Fetch Booking History
+export const fetchBookingHistory = async (
+  page = 1,
+  limit = 25,
+  action = "",
+  date = ""
+) => {
+  let url = `api/bookings/history_all.php?page=${page}&limit=${limit}`;
+
+  if (action) {
+    url += `&action=${action}`;
+  }
+
+  if (date) {
+    url += `&date=${date}`;
+  }
+
+  return api.get(url);
+};
+
+// Fetch Single Booking History
+export const fetchHistory = async (id) => {
+  return api.get(
+    `api/bookings/history_single.php?id=${id}`
+  );
+};
+
+
 // Fetch all conversations for an agent
 export const fetchAgentChats = async (agent_id) => {
   const res = await api.post("/api/chat/list_agent.php", { agent_id });
@@ -375,3 +403,9 @@ export const getDashboardStats = async (account_id, month = null, year = null) =
   const response = await api.post("/api/dashboard/web_home_stats.php", body);
   return response.data;
 };
+
+// actively booked vehicles
+export const fetchActiveVehicles = async () => {
+  const res = await api.get("api/dashboard/active_vehicles.php");
+  return res;
+}

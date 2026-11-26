@@ -434,7 +434,10 @@ export default function Booking() {
 
       if (!decision.isConfirmed) return;
 
-      const result = await revertBookingStatus(booking.id, booking.account_id);
+
+
+      const result = await revertBookingStatus(id, booking.account_id);
+      // console.log("Revert result: ", result);
 
       if (result.status === "Success") {
         Swal.fire({
