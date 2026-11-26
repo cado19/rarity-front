@@ -1,5 +1,73 @@
 import { Link } from "react-router-dom";
 import { formatDateOnly } from "./useDateFormatter";
+export const historyColumns = [
+  {
+    accessorKey: "booking_no",
+    header: "Booking No",
+  },
+  {
+    accessorKey: "performed_by",
+    header: "Performed By",
+  },
+  {
+    accessorKey: "action",
+    header: "Action",
+  },
+  {
+    accessorKey: "created_at",
+    header: "Date",
+  },
+  {
+    id: "details",
+    header: "Details",
+    cell: (info) => {
+      const row = info.row.original;
+
+      return (
+        <Link to={`/history/${row.id}`}>
+          View
+        </Link>
+      );
+    },
+  },
+];
+
+export const activeVehicleColumns = [
+  {
+    accessorKey: "booking_no",
+    header: "Booking No",
+  },
+  {
+    accessorKey: "make",
+    header: "Make",
+  },
+  {
+    accessorKey: "model",
+    header: "Model",
+  },
+  {
+    accessorKey: "number_plate",
+    header: "Number Plate",
+  },
+  {
+    accessorKey: "end_date",
+    header: "End",
+    cell: ({ row }) => formatDateOnly(row.original.end_date)
+  },
+  {
+    id: "details",
+    header: "Details",
+    cell: (info) => {
+      const row = info.row.original;
+
+      return (
+        <Link to={`/booking/${row.booking_id}`}>
+          View
+        </Link>
+      );
+    },
+  },
+]
 
 export const bookingColumns = [
   {

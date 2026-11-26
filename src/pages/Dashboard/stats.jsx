@@ -1,7 +1,7 @@
 // src/pages/Dashboard/stats.jsx
 
 import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link, Links } from "react-router-dom";
 import {
   FaCheckCircle,
   FaCalendarAlt,
@@ -9,12 +9,18 @@ import {
   FaCar,
   FaUsers,
   FaCarSide,
+  FaPlayCircle,
+  FaClock,
+  FaTruck,
+  FaKey,
+  FaArrowRight,
 } from "react-icons/fa";
 
 import { getDashboardStats } from "../../api/fetch";
 import Loading from "../../components/PageContent/Loading";
 import StyledButton from "../../components/styled/StyledButton";
 import FilterBar from "../../components/styled/FilterBar";
+import { formatDateTime } from "../../components/utility/useDateFormatter";
 
 export default function StatsDashboard() {
   const userData = JSON.parse(localStorage.getItem("user"));
@@ -79,7 +85,7 @@ export default function StatsDashboard() {
         </div>
 
         <div className="bg-yellow-50 p-4 rounded shadow flex items-center">
-          <FaCalendarAlt className="text-yellow-600 text-2xl mr-3" />
+          <FaClock className="text-yellow-600 text-2xl mr-3" />
           <div>
             <h3 className="text-sm text-gray-500">Upcoming Bookings</h3>
             <p className="text-xl font-semibold">{base.upcoming_bookings}</p>
@@ -182,11 +188,69 @@ export default function StatsDashboard() {
         Company Stats
       </h1>
       {/* GENERAL STATS  */}
+      {/* RECENT BOOKING ACTIVITY  */}
+      <div className="bg-white p-4 rounded shadow mb-6">
+        <div className="flex justify-between items-center border-b pb-2 mb-3">
+          <h3 className="text-lg font-semibold">Recent Booking Activity</h3>
+
+          <Link
+            to="/history/booking_history"
+            className="text-blue-600 hover:text-blue-800 text-sm"
+          >
+            View All →
+          </Link>
+        </div>
+
+        <ul className="space-y-2">
+          {base.recent_history?.map((item) => (
+            <div key={item.id} className="border-b pb-2">
+              <p className="text-sm">{item.description}</p>
+
+              <p className="text-xs text-gray-500">
+                {formatDateTime(item.created_at)}
+                {/* {new Date(item.created_at).toLocaleString()} */}
+              </p>
+            </div>
+          ))}
+        </ul>
+      </div>
+
+      {/* RECENT BOOKING ACTIVITY  */}
+      <div className="bg-white p-4 rounded shadow mb-6">
+        <div className="border-b pb-2 mb-3">
+          <h3 className="text-lg font-semibold">Recent Vehicle Activity</h3>
+        </div>
+
+        <ul className="space-y-2">
+          {base.recent_vehicle_history?.map((item) => (
+            <li
+              key={item.id}
+              className="flex justify-between items-start border-b py-2"
+            >
+              <div>
+                <p className="font-medium">
+                  {item.make} {item.model} ({item.number_plate})
+                </p>
+
+                <p className="text-sm text-gray-600">{item.notes}</p>
+              </div>
+
+              <div className="text-right">
+                <p className="text-sm">{item.changed_by}</p>
+
+                <p className="text-xs text-gray-500">
+                  {formatDateTime(item.created_at)}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
       {/* KPI Cards */}
       {/* BOOKING KPI Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
         <div className="bg-green-50 p-4 rounded shadow flex items-center">
-          <FaCheckCircle className="text-green-600 text-2xl mr-3" />
+          <FaPlayCircle className="text-green-600 text-2xl mr-3" />
           <div>
             <h3 className="text-sm text-gray-500">Active Bookings</h3>
             <p className="text-xl font-semibold">
@@ -196,7 +260,7 @@ export default function StatsDashboard() {
         </div>
 
         <div className="bg-yellow-50 p-4 rounded shadow flex items-center">
-          <FaCalendarAlt className="text-yellow-600 text-2xl mr-3" />
+          <FaClock className="text-yellow-600 text-2xl mr-3" />
           <div>
             <h3 className="text-sm text-gray-500">Upcoming Bookings</h3>
             <p className="text-xl font-semibold">
@@ -209,25 +273,29 @@ export default function StatsDashboard() {
       {/* VEHICLE KPI Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
         <div className="bg-green-50 p-4 rounded shadow flex items-center">
-          <FaCheckCircle className="text-green-600 text-2xl mr-3" />
+          <FaTruck className="text-green-600 text-2xl mr-3" />
           <div>
             <h3 className="text-sm text-gray-500">Total Vehicles</h3>
             <p className="text-xl font-semibold">{base.total_vehicles}</p>
           </div>
         </div>
-
-        <div className="bg-yellow-50 p-4 rounded shadow flex items-center">
-          <FaCalendarAlt className="text-yellow-600 text-2xl mr-3" />
-          <div>
-            <h3 className="text-sm text-gray-500">Booked Vehicles</h3>
-            <p className="text-xl font-semibold">
-              {base.booked_vehicles_count}
-            </p>
+        <Link to="/active_booked_vehicles">
+          <div className="bg-yellow-50 p-4 rounded shadow flex items-center justify-between cursor-pointer hover:bg-yellow-100 hover:shadow-md transition-all duration-200">
+            <div className="flex items-center">
+              <FaKey className="text-yellow-600 text-2xl mr-3" />
+              <div>
+                <h3 className="text-sm text-gray-500">Booked Vehicles</h3>
+                <p className="text-xl font-semibold">
+                  {base.booked_vehicles_count}
+                </p>
+              </div>
+            </div>
+            <FaArrowRight className="text-yellow-600" />
           </div>
-        </div>
+        </Link>
 
         <div className="bg-blue-50 p-4 rounded shadow flex items-center">
-          <FaCoins className="text-blue-600 text-2xl mr-3" />
+          <FaCarSide className="text-blue-600 text-2xl mr-3" />
           <div>
             <h3 className="text-sm text-gray-500">Available Vehicles</h3>
             <p className="text-xl font-semibold">

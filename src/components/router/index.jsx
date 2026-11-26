@@ -80,6 +80,9 @@ import EditRepayment from "../../pages/vehicles/loans/repayments/edit";
 import LoanDetails from "../../pages/vehicles/loans/details";
 import MaintenanceCosts from "../../pages/vehicles/maintenance_costs";
 import ProtectedApp from "./ProtectedApp";
+import BookingHistory from "../../pages/history";
+import ShowHistory from "../../pages/history/show";
+import ActiveVehicles from "../../pages/Dashboard/active_vehicles";
 
 export default function AppRouter() {
   return (
@@ -88,8 +91,12 @@ export default function AppRouter() {
         <Routes>
           <Route element={<ProtectedApp />}>
             <Route path="/" element={<PageContent />}>
+
+              {/* Dashboard Routes  */}
               <Route index element={<StatsDashboard />} />
               <Route path="/calen" element={<Dashboard />} />
+              <Route path="/active_booked_vehicles" element={<ActiveVehicles />} />
+
               {/* Vehicle Routes  */}
               <Route path="/maintenance_costs" element={<MaintenanceCosts />} />
               <Route path="/vehicles" element={<AllVehicles />} />
@@ -281,6 +288,10 @@ export default function AppRouter() {
               />
               <Route path="/bookings/reservations" element={<Reservations />} />
               {/* <Route path='/bookings/reservations' element={<Reservations />} /> */}
+
+              {/* Booking History Routes  */}
+              <Route path="history/booking_history" element={<BookingHistory />} />
+              <Route path="history/:id" element={<ShowHistory />} />
 
               {/* Invoice Routes  */}
               <Route path="invoices/all" element={<AllInvoices />} />
